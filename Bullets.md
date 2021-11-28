@@ -46,7 +46,7 @@ Gets bullet data to do logic with.
 ## Bullet creation
 ### PoolIntArray([BulletID](#bulletid)) create_shot_a1(bullet_kit, position, speed, angle, bullet_data, fade)
 #### Arguments
-| # | Name | Type | description |
+| # | Name | Type | Description |
 |-|-|-|-|
 | 1 | bullet_kit | Resource(BulletKit) | The kit the bullet should be created from |
 | 2 | position | Vector2 | Bullet starting position |
@@ -62,7 +62,7 @@ Creates a bullet with the given configurations, and returns a bullet id.
 
 ### PoolIntArray([BulletID](#bulletid)) create_shot_a2(bullet_kit, position, speed, angle, accel, max_speed, bullet_data, fade)
 #### Arguments
-| # | Name | Type | description |
+| # | Name | Type | Description |
 |-|-|-|-|
 | 1 | bullet_kit | Resource(BulletKit) | The kit the bullet should be created from |
 | 2 | position | Vector2 | Bullet starting position |
@@ -80,7 +80,7 @@ Creates a bullet with the given configurations, and returns a bullet id.  Has so
 ## Bullet modification
 ### void delete(bullet)
 #### Arguments
-| # | Name | Type | description |
+| # | Name | Type | Description |
 |-|-|-|-|
 | 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions |
 #### Description
@@ -90,7 +90,7 @@ Deletes the bullet instantly.
 ## Bullet transformations
 ### void add_pattern(bullet, trigger_type, counter, properties)
 #### Arguments
-| # | Name | Type | description |
+| # | Name | Type | Description |
 |-|-|-|-|
 | 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions |
 | 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets |
@@ -106,7 +106,7 @@ Changes properties of the bullet after a certain criteria is met.
 ## Bullet query
 ### bool is_deleted(bullet)
 #### Arguments
-| # | Name | Type | description |
+| # | Name | Type | Description |
 |-|-|-|-|
 | 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions |
 #### Returns
