@@ -1,8 +1,12 @@
 # Functions
-todo
+| Return Type | Function |
+|-|-|
+| BulletID | create_shot_a1 |
+| BulletID | create_shot_a2 |
 
 # Function descriptions
-## create_shot_a1(bullet_kit, position, speed, angle, bullet_data, fade)
+
+## BulletID create_shot_a1(bullet_kit, position, speed, angle, bullet_data, fade)
 ### Arguments
 | # | Name | Type | description |
 |-|-|-|-|
@@ -18,7 +22,7 @@ Bullet id to use with other functions
 Creates a bullet with the given configurations, and returns a bullet id.
 
 
-## create_shot_a2(bullet_kit, position, speed, angle, accel, max_speed, bullet_data, fade)
+## BulletID create_shot_a2(bullet_kit, position, speed, angle, accel, max_speed, bullet_data, fade)
 ### Arguments
 | # | Name | Type | description |
 |-|-|-|-|
