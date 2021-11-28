@@ -1,3 +1,4 @@
+Interface for managing bullets.
 # Functions
 ## Bullet creation
 It does the creating bullet.
@@ -7,13 +8,22 @@ It does the creating bullet.
 | PoolIntArray(BulletID)| create_shot_a2 |
 ## Bullet modification
 Modifies the bullet, allows for additional settings not present in Bullet creation functions
-
+| Return Type | Function |
+|-|-|
+| void | delete |
 
 ## Bullet transformations
 Queues up a bullet transformation that can be set on bullet creation and left alone, removing the need to keep track of the bullet.
 | Return Type | Function |
 |-|-|
 | void | add_pattern |
+
+## Bullet query
+Gets bullet data to do logic with.
+| Return Type | Function |
+|-|-|
+| bool | is_deleted |
+
 
 # Function descriptions
 ## Bullet creation
@@ -28,7 +38,7 @@ Queues up a bullet transformation that can be set on bullet creation and left al
 | 5 | bullet_data | PoolRealArray | Bullet data to build the bullet from |
 | 6 | fade | bool | Whether or not the bullet should fade into existence |
 #### Returns
-Bullet ID to use with other functions
+``PoolIntArray(BulletID)`` Bullet ID to use with other functions.
 #### Description
 Creates a bullet with the given configurations, and returns a bullet id.
 
@@ -46,9 +56,19 @@ Creates a bullet with the given configurations, and returns a bullet id.
 | 7 | bullet_data | PoolRealArray | Bullet data to build the bullet from |
 | 8 | fade | bool | Whether or not the bullet should fade into existence |
 #### Returns
-Bullet ID to use with other functions
+``PoolIntArray(BulletID)`` Bullet ID to use with other functions.
 #### Description
 Creates a bullet with the given configurations, and returns a bullet id.  Has some extra parameters compared to ``create_shot_a1``
+
+## Bullet modification
+### void delete(bullet)
+#### Arguments
+| # | Name | Type | description |
+|-|-|-|-|
+| 1 | bullet | PoolIntArray(BulletID) | ID of bullet from Bullet creation functions |
+#### Description
+Deletes the bullet instantly.
+
 
 ## Bullet transformations
 ### void add_pattern(bullet, trigger_type, counter, properties)
@@ -66,5 +86,13 @@ Triggers after ``counter`` frames of running this function.
 #### Description
 Changes properties of the bullet after a certain criteria is met.
 
+## Bullet query
+### bool is_deleted(bullet)
+#### Arguments
+| # | Name | Type | description |
+|-|-|-|-|
+| 1 | bullet | PoolIntArray(BulletID) | ID of bullet from Bullet creation functions |
+#### Returns
+``true`` if the bullet is still active on-screen, ``false`` otherwise.
 
 			
