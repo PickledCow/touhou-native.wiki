@@ -1,7 +1,7 @@
 Interface for managing bullets.
 # Types
 ## BulletID
-``BulletID `` is a ``PoolIntArray`` storing data about the bullet's location in the system.  It is not important to know how this works. 
+``BulletID`` is a ``PoolIntArray`` storing data about the bullet's location in the system.  It is not important to know how this works. 
 ## BulletData
 ``BulletData`` is a ``PoolRealArray`` storing data about the properties of the bullet.  The data stored is in order:
 | # | Type | Units | Data Function | Notes |
@@ -70,7 +70,7 @@ Creates a bullet with the given configurations, and returns a bullet id.
 | 4 | angle | float | Bullet angle in radians |
 | 5 | accel | float | Bullet acceleration in pixels per frame, per frame |
 | 6 | max_speed| float | Bullet maximum speed in pixels per frame |
-| 7 | bullet_data | PoolRealArray | Bullet data to build the bullet from |
+| 7 | bullet_data | PoolRealArray([BulletData](#bulletdata))| Bullet data to build the bullet from |
 | 8 | fade | bool | Whether or not the bullet should fade into existence |
 #### Returns
 ``PoolIntArray(BulletID)`` Bullet ID to use with other functions.
