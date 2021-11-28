@@ -1,12 +1,13 @@
 # Functions
 | Return Type | Function |
 |-|-|
-| BulletID | create_shot_a1 |
-| BulletID | create_shot_a2 |
+| PoolIntArray(BulletID) | create_shot_a1 |
+| PoolIntArray(BulletID)| create_shot_a2 |
+| void | add_pattern |
 
 # Function descriptions
 
-## BulletID create_shot_a1(bullet_kit, position, speed, angle, bullet_data, fade)
+## PoolIntArray(BulletID) create_shot_a1(bullet_kit, position, speed, angle, bullet_data, fade)
 ### Arguments
 | # | Name | Type | description |
 |-|-|-|-|
@@ -17,12 +18,12 @@
 | 5 | bullet_data | PoolRealArray | Bullet data to build the bullet from |
 | 6 | fade | bool | Whether or not the bullet should fade into existence |
 ### Returns
-Bullet id to use with other functions
+Bullet ID to use with other functions
 ### Description
 Creates a bullet with the given configurations, and returns a bullet id.
 
 
-## BulletID create_shot_a2(bullet_kit, position, speed, angle, accel, max_speed, bullet_data, fade)
+## PoolIntArray(BulletID) create_shot_a2(bullet_kit, position, speed, angle, accel, max_speed, bullet_data, fade)
 ### Arguments
 | # | Name | Type | description |
 |-|-|-|-|
@@ -35,6 +36,24 @@ Creates a bullet with the given configurations, and returns a bullet id.
 | 7 | bullet_data | PoolRealArray | Bullet data to build the bullet from |
 | 8 | fade | bool | Whether or not the bullet should fade into existence |
 ### Returns
-Bullet id to use with other functions
+Bullet ID to use with other functions
 ### Description
-Creates a bullet with the given configurations, and returns a bullet id.  Has some extra parameters compared to create_shot_a1
+Creates a bullet with the given configurations, and returns a bullet id.  Has some extra parameters compared to ``create_shot_a1``
+
+## void add_pattern(bullet, trigger_type, counter, properties)
+### Arguments
+| # | Name | Type | description |
+|-|-|-|-|
+| 1 | bullet | PoolIntArray(BulletID) | ID of bullet from ``create_bullet`` functions |
+| 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets |
+| 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type |
+| 4 | properties | Dictionary | Dictionary of properties that should change |
+### Modes
+The requirements for the properties to be applied is dependent on ``trigger_type``, potential values of them are:
+#### Constants.TRIGGER.TIME
+Triggers after ``counter`` frames of running this function.
+### Description
+Changes properties of the bullet after a certain criteria is met.
+
+
+			
