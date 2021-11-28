@@ -1,11 +1,28 @@
 Interface for managing bullets.
+# Types
+## BulletID
+``BulletID `` is a ``PoolIntArray`` storing data about the bullet's location in the system.  It is not important to know how this works. 
+## BulletData
+``BulletData`` is a ``PoolRealArray`` storing data about the properties of the bullet.  The data stored is in order:
+| # | Type | Units | Data Function | Notes |
+|-|-|-|-|-|
+| 1 | int | pixels | Texture source rect x | Value **must** be an integer. |
+| 2 | int | pixels | Texture source rect y | Value **must** be an integer. |
+| 3 | int | pixels | Texture source width | Value **must** be an integer. |
+| 4 | int | pixels | Texture source height | Value **must** be an integer. |
+| 4 | float | pixels | Bullet size | At what size the bullets get rendered.  For normal bullets, it is always rendered square so sourcing a non-square area will squish the sprite. |
+| 6 | float | ratio | Hitbox ratio | What ratio of the sprite's width should be hitbox.  Value should range from 0 to 1, no reason for it to go outside of that range. 
+| 7 | int | pixels | Sprite offset y | Offsets the bullet sprite vertically in proportion to the spritesheet.  Value **must** be an integer. |
+| 8 | int | sprite count | Animation frames | How many frames of animation the bullet has.  0 and 1 do the same thing.  Value **must** be an integer. |
+| 9 | float | radians/frame | Spin | What speed the bullet sprite spins at.  0 for no spin. |
+
 # Functions
 ## Bullet creation
 It does the creating bullet.
 | Return Type | Function |
 |-|-|
-| PoolIntArray(BulletID) | [create_shot_a1](#poolintarraybulletid-create_shot_a1bullet_kit-position-speed-angle-bullet_data-fade) |
-| PoolIntArray(BulletID) | [create_shot_a2](#poolintarraybulletid-create_shot_a2bullet_kit-position-speed-angle-accel-max_speed-bullet_data-fade) |
+| PoolIntArray([BulletID](#bulletid)) | [create_shot_a1](#poolintarraybulletid-create_shot_a1bullet_kit-position-speed-angle-bullet_data-fade) |
+| PoolIntArray([BulletID](#bulletid)) | [create_shot_a2](#poolintarraybulletid-create_shot_a2bullet_kit-position-speed-angle-accel-max_speed-bullet_data-fade) |
 ## Bullet modification
 Modifies the bullet, allows for additional settings not present in Bullet creation functions
 | Return Type | Function |
@@ -27,7 +44,7 @@ Gets bullet data to do logic with.
 
 # Function descriptions
 ## Bullet creation
-### PoolIntArray([BulletID](test)) create_shot_a1(bullet_kit, position, speed, angle, bullet_data, fade)
+### PoolIntArray([BulletID](#bulletid)) create_shot_a1(bullet_kit, position, speed, angle, bullet_data, fade)
 #### Arguments
 | # | Name | Type | description |
 |-|-|-|-|
@@ -35,7 +52,7 @@ Gets bullet data to do logic with.
 | 2 | position | Vector2 | Bullet starting position |
 | 3 | speed | float | Bullet speed in pixels per frame |
 | 4 | angle | float | Bullet angle in radians |
-| 5 | bullet_data | PoolRealArray | Bullet data to build the bullet from |
+| 5 | bullet_data | PoolRealArray([BulletData](#bulletdata)) | Bullet data to build the bullet from |
 | 6 | fade | bool | Whether or not the bullet should fade into existence |
 #### Returns
 ``PoolIntArray(BulletID)`` Bullet ID to use with other functions.
@@ -43,7 +60,7 @@ Gets bullet data to do logic with.
 Creates a bullet with the given configurations, and returns a bullet id.
 
 
-### PoolIntArray([BulletID](test)) create_shot_a2(bullet_kit, position, speed, angle, accel, max_speed, bullet_data, fade)
+### PoolIntArray([BulletID](#bulletid)) create_shot_a2(bullet_kit, position, speed, angle, accel, max_speed, bullet_data, fade)
 #### Arguments
 | # | Name | Type | description |
 |-|-|-|-|
@@ -65,7 +82,7 @@ Creates a bullet with the given configurations, and returns a bullet id.  Has so
 #### Arguments
 | # | Name | Type | description |
 |-|-|-|-|
-| 1 | bullet | PoolIntArray(()) | ID of bullet from Bullet creation functions |
+| 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions |
 #### Description
 Deletes the bullet instantly.
 
@@ -75,7 +92,7 @@ Deletes the bullet instantly.
 #### Arguments
 | # | Name | Type | description |
 |-|-|-|-|
-| 1 | bullet | PoolIntArray(BulletID) | ID of bullet from Bullet creation functions |
+| 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions |
 | 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets |
 | 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type |
 | 4 | properties | Dictionary | Dictionary of properties that should change |
@@ -91,7 +108,7 @@ Changes properties of the bullet after a certain criteria is met.
 #### Arguments
 | # | Name | Type | description |
 |-|-|-|-|
-| 1 | bullet | PoolIntArray(BulletID) | ID of bullet from Bullet creation functions |
+| 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions |
 #### Returns
 ``true`` if the bullet is still active on-screen, ``false`` otherwise.
 
