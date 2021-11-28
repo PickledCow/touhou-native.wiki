@@ -1,14 +1,24 @@
 # Functions
+## Bullet creation
+It does the creating bullet.
 | Return Type | Function |
 |-|-|
 | PoolIntArray(BulletID) | create_shot_a1 |
 | PoolIntArray(BulletID)| create_shot_a2 |
+## Bullet modification
+Modifies the bullet, allows for additional settings not present in Bullet creation functions
+
+
+## Bullet transformations
+Queues up a bullet transformation that can be set on bullet creation and left alone, removing the need to keep track of the bullet.
+| Return Type | Function |
+|-|-|
 | void | add_pattern |
 
 # Function descriptions
-
-## PoolIntArray(BulletID) create_shot_a1(bullet_kit, position, speed, angle, bullet_data, fade)
-### Arguments
+## Bullet creation
+### PoolIntArray(BulletID) create_shot_a1(bullet_kit, position, speed, angle, bullet_data, fade)
+#### Arguments
 | # | Name | Type | description |
 |-|-|-|-|
 | 1 | bullet_kit | Resource(BulletKit) | The kit the bullet should be created from |
@@ -17,14 +27,14 @@
 | 4 | angle | float | Bullet angle in radians |
 | 5 | bullet_data | PoolRealArray | Bullet data to build the bullet from |
 | 6 | fade | bool | Whether or not the bullet should fade into existence |
-### Returns
+#### Returns
 Bullet ID to use with other functions
-### Description
+#### Description
 Creates a bullet with the given configurations, and returns a bullet id.
 
 
-## PoolIntArray(BulletID) create_shot_a2(bullet_kit, position, speed, angle, accel, max_speed, bullet_data, fade)
-### Arguments
+### PoolIntArray(BulletID) create_shot_a2(bullet_kit, position, speed, angle, accel, max_speed, bullet_data, fade)
+#### Arguments
 | # | Name | Type | description |
 |-|-|-|-|
 | 1 | bullet_kit | Resource(BulletKit) | The kit the bullet should be created from |
@@ -35,24 +45,25 @@ Creates a bullet with the given configurations, and returns a bullet id.
 | 6 | max_speed| float | Bullet maximum speed in pixels per frame |
 | 7 | bullet_data | PoolRealArray | Bullet data to build the bullet from |
 | 8 | fade | bool | Whether or not the bullet should fade into existence |
-### Returns
+#### Returns
 Bullet ID to use with other functions
-### Description
+#### Description
 Creates a bullet with the given configurations, and returns a bullet id.  Has some extra parameters compared to ``create_shot_a1``
 
-## void add_pattern(bullet, trigger_type, counter, properties)
-### Arguments
+## Bullet transformations
+### void add_pattern(bullet, trigger_type, counter, properties)
+#### Arguments
 | # | Name | Type | description |
 |-|-|-|-|
-| 1 | bullet | PoolIntArray(BulletID) | ID of bullet from ``create_bullet`` functions |
+| 1 | bullet | PoolIntArray(BulletID) | ID of bullet from Bullet creation functions |
 | 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets |
 | 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type |
 | 4 | properties | Dictionary | Dictionary of properties that should change |
-### Modes
+#### Modes
 The requirements for the properties to be applied is dependent on ``trigger_type``, potential values of them are:
-#### Constants.TRIGGER.TIME
+##### Constants.TRIGGER.TIME
 Triggers after ``counter`` frames of running this function.
-### Description
+#### Description
 Changes properties of the bullet after a certain criteria is met.
 
 
