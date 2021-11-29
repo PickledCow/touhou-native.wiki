@@ -1,6 +1,6 @@
-``BulletKit``s hold data that the bullets work with.
+``BulletKit``s hold data that the bullets work with.  These values can be changed during gameplay and will immediately affect every bullet in that kit.
 # BasicBulletKit
-Kit for bullets, should be able to do most things.  These values can be changed during gameplay and will immediately affect every bullet in that kit.
+Kit for bullets, should be able to do most things. 
 ## Properties
 | Type | Property | Description |
 |-|-|-|
