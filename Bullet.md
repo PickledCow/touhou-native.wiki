@@ -15,8 +15,8 @@ Bullet object.
 | float | fade_timer | How many frames left of fade animation the bullet has left to complete. |
 | float | fade_time | How many frames of fade animation the bullet has in total.  This variable and the one above can be both modified to have custom fade in time for bullets. |
 | |  |  |
-| Transform2D | transform | Ignore unless you're absolutely sure you know what you're doing.  Used internally as the bullet's transform in the world. |
-| Vector2 | direction | Ignore unless you're absolutely sure you know what you're doing.  Used internally as the direction vector. |
+| Transform2D | transform | Ignore unless you're absolutely sure you know what you're doing.  Used internally as the bullet's transform in the world.  Changing this will not update ``position`` or ``angle``. |
+| Vector2 | direction | Ignore unless you're absolutely sure you know what you're doing.  Used internally as the direction vector.  Changing this will not update ``angle``. |
 | RID | item_rid | Ignore unless you're absolutely sure you know what you're doing.  Used internally to communicate with the Servers. |
 | int | shape_index | Ignore unless you're absolutely sure you know what you're doing.  Used internally for collision. |
 | int | cycle | Ignore unless you're absolutely sure you know what you're doing.  Used internally to distinguish bullet reuse. |
