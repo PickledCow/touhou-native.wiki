@@ -8,7 +8,7 @@ Bullet object.
 | float | accel | Rate at which the bullet accelerates at, measured in pixels per frame, per frame. |
 | float | max_speed | Maximum speed the bullet should accelerate to, measured in pixels per frame. |
 | float | wvel | Rate at which the bullet should curve, measured in radians per frame. |
-| float | rotation | The sprite rotation offset compared to direction, measured in radians. |
+| float | rotation | The sprite rotation offset compared to angle of travel, measured in radians. |
 | float | spin | Rate at which the bullet sprite should spin at, measured in radians per frame. |
 | float | lifetime | How many frames the bullet has existed for. |
 | float | hitbox_scale | Hitbox ratio compared to sprite. |
@@ -16,8 +16,8 @@ Bullet object.
 | float | fade_timer | How many frames left of fade animation the bullet has left to complete. |
 | float | fade_time | How many frames of fade animation the bullet has in total.  This variable and the one above can be both modified to have custom fade in time for bullets. |
 | |  |  |
-| Transform2D | transform | Ignore unless you're absolutely sure you know what you're doing.  Used internally as the bullet's transform in the world.  Changing this will not update ``position`` or ``rotation``. |
-| Vector2 | direction | Ignore unless you're absolutely sure you know what you're doing.  Used internally as the direction vector.  Changing this will not update ``angle``. |
+| Transform2D | transform | Ignore unless you're absolutely sure you know what you're doing.  Used internally as the bullet's transform in the world.  Changing this will **not** update ``position`` or ``rotation``. |
+| Vector2 | direction | Ignore unless you're absolutely sure you know what you're doing.  Used internally as the direction vector.  Changing this will **not** update ``angle``. |
 | RID | item_rid | Ignore unless you're absolutely sure you know what you're doing.  Used internally to communicate with the Servers. |
 | int | shape_index | Ignore unless you're absolutely sure you know what you're doing.  Used internally for collision. |
 | int | cycle | Ignore unless you're absolutely sure you know what you're doing.  Used internally to distinguish bullet reuse. |
