@@ -48,7 +48,7 @@ Gets bullet data to do logic with.
 #### Arguments
 | # | Name | Type | Description |
 |-|-|-|-|
-| 1 | bullet_kit | Resource(BulletKit) | The kit the bullet should be created from |
+| 1 | bullet_kit | Resource([BulletKit](https://github.com/PickledCow/touhou-native/wiki/BulletKit)) | The kit the bullet should be created from |
 | 2 | position | Vector2 | Bullet starting position |
 | 3 | speed | float | Bullet speed in pixels per frame |
 | 4 | angle | float | Bullet angle in radians |
@@ -64,7 +64,7 @@ Creates a bullet with the given configurations, and returns a bullet id.
 #### Arguments
 | # | Name | Type | Description |
 |-|-|-|-|
-| 1 | bullet_kit | Resource(BulletKit) | The kit the bullet should be created from |
+| 1 | bullet_kit | Resource([BulletKit](https://github.com/PickledCow/touhou-native/wiki/BulletKit)) | The kit the bullet should be created from |
 | 2 | position | Vector2 | Bullet starting position |
 | 3 | speed | float | Bullet speed in pixels per frame |
 | 4 | angle | float | Bullet angle in radians |
