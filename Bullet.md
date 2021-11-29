@@ -10,6 +10,7 @@ Bullet object.
 | float | wvel | Rate at which the bullet should curve, measured in radians per frame. |
 | float | rotation | The sprite rotation offset compared to angle of travel, measured in radians. |
 | float | spin | Rate at which the bullet sprite should spin at, measured in radians per frame. |
+| float | lifespan | How many frames the bullet should last for before getting deleted.  By default infinity. |
 | float | lifetime | How many frames the bullet has existed for. |
 | float | hitbox_scale | Hitbox ratio compared to sprite. |
 | float | texture_offset | How many pixels the sprite is offset from the hitbox, compared to the spritesheet. |
