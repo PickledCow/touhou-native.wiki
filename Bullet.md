@@ -15,10 +15,10 @@ Bullet object.
 | float | fade_timer | How many frames left of fade animation the bullet has left to complete. |
 | float | fade_time | How many frames of fade animation the bullet has in total.  This variable and the one above can be both modified to have custom fade in time for bullets. |
 | |  |  |
-| Transform2D | transform | Ignore unless you're absolutely sure you know what you're doing.  Internal use. |
-| Vector2 | direction | Ignore unless you're absolutely sure you know what you're doing.  Internal use. |
-| RID | item_rid | Ignore unless you're absolutely sure you know what you're doing.  Internal use. |
-| int | shape_index | Ignore unless you're absolutely sure you know what you're doing.  Internal use for collision. |
+| Transform2D | transform | Ignore unless you're absolutely sure you know what you're doing.  Used internally as the bullet's transform in the world. |
+| Vector2 | direction | Ignore unless you're absolutely sure you know what you're doing.  Used internally as the direction vector. |
+| RID | item_rid | Ignore unless you're absolutely sure you know what you're doing.  Used internally to communicate with the Servers. |
+| int | shape_index | Ignore unless you're absolutely sure you know what you're doing.  Used internally for collision. |
 | int | cycle | Ignore unless you're absolutely sure you know what you're doing.  Used internally to distinguish bullet reuse. |
-| Color | bullet_data | Ignore unless you're absolutely sure you know what you're doing.  Used internally to distinguish bullet reuse. |
-| Array | patterns | Ignore unless you're absolutely sure you know what you're doing.  Used internally to distinguish bullet reuse. |
+| Color | bullet_data | Ignore unless you're absolutely sure you know what you're doing.  Used internally to send bullet data to the shaders. |
+| Array | patterns | Ignore unless you're absolutely sure you know what you're doing.  Used internally to keep track of upcoming bullet transformations. |
