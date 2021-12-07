@@ -45,6 +45,13 @@ Gets bullet data to do logic with.
 | Variant | [get_property](#variant-get_propertybullet-property) |
 | bool | [is_deleted](#bool-is_deletedbullet) |
 
+## System query
+Gets data about the system.
+| Return Type | Function |
+|-|-|
+| int | [get_total_active_bullets](#int-get_total_active_bullets) |
+
+
 
 # Function descriptions
 ## Bullet creation
@@ -153,5 +160,9 @@ Value of requested property.
 #### Returns
 ``true`` if the bullet is still active on-screen, ``false`` otherwise.
 
+## System query
+### int get_total_active_bullets()
+#### Returns
+Count of bullets currently active.
 
 			
