@@ -103,7 +103,7 @@ The requirements for the properties to be applied is dependent on ``trigger_type
 ##### Constants.TRIGGER.TIME
 Triggers after ``counter`` frames of running this function.
 #### Description
-Sets properties of the bullet after a certain criteria is met.
+Sets bullet properties after a criteria is met.
 
 ### void add_transform(bullet, trigger_type, counter, properties)
 Alias of [add_pattern](#void-add_patternbullet-trigger_type-counter-properties) for naming consistency.
@@ -121,7 +121,7 @@ The requirements for the properties to be applied is dependent on ``trigger_type
 ##### Constants.TRIGGER.TIME
 Triggers after ``counter`` frames of running this function.
 #### Description
-Adds to the bullet properties of the bullet after a certain criteria is met.
+Adds to the bullet properties of the bullet after a criteria is met.
 
 ## Bullet query
 ### bool is_deleted(bullet)
