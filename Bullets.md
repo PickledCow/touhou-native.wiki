@@ -34,6 +34,7 @@ Queues up a bullet transformation that can be set on bullet creation and left al
 | Return Type | Function |
 |-|-|
 | void | [add_pattern](#void-add_patternbullet-trigger_type-counter-properties) |
+| void | [add_translate](#void-add_translatebullet-trigger_type-counter-properties) |
 
 ## Bullet query
 Gets bullet data to do logic with.
@@ -101,7 +102,23 @@ The requirements for the properties to be applied is dependent on ``trigger_type
 ##### Constants.TRIGGER.TIME
 Triggers after ``counter`` frames of running this function.
 #### Description
-Changes properties of the bullet after a certain criteria is met.
+Sets properties of the bullet after a certain criteria is met.
+
+
+### void add_translate(bullet, trigger_type, counter, properties)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions |
+| 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets |
+| 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type |
+| 4 | properties | Dictionary | Dictionary of properties that should change |
+#### Modes
+The requirements for the properties to be applied is dependent on ``trigger_type``, potential values of them are:
+##### Constants.TRIGGER.TIME
+Triggers after ``counter`` frames of running this function.
+#### Description
+Adds to the bullet properties of the bullet after a certain criteria is met.
 
 ## Bullet query
 ### bool is_deleted(bullet)
