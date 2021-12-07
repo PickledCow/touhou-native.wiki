@@ -34,6 +34,7 @@ Queues up a bullet transformation that can be set on bullet creation and left al
 | Return Type | Function |
 |-|-|
 | void | [add_pattern](#void-add_patternbullet-trigger_type-counter-properties) |
+| void | [add_transform](#void-add_transformbullet-trigger_type-counter-properties) |
 | void | [add_translate](#void-add_translatebullet-trigger_type-counter-properties) |
 
 ## Bullet query
@@ -104,6 +105,8 @@ Triggers after ``counter`` frames of running this function.
 #### Description
 Sets properties of the bullet after a certain criteria is met.
 
+### void add_transform(bullet, trigger_type, counter, properties)
+Alias of [add_pattern](#void-add_patternbullet-trigger_type-counter-properties) for naming consistency.
 
 ### void add_translate(bullet, trigger_type, counter, properties)
 #### Arguments
