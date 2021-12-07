@@ -169,7 +169,7 @@ Aims the bullet at the specified point after a criteria is met.
 | 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions. |
 | 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets. |
 | 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type. |
-| 4 | object | Node2D | Object the bullet should aim at. |
+| 4 | object | Node2D | Object the bullet should aim at. This does not include bullets. |
 #### Modes
 The requirements for the properties to be applied is dependent on ``trigger_type``, potential values of them are:
 ##### Constants.TRIGGER.TIME
@@ -185,7 +185,7 @@ Aims the bullet at the specified object after a criteria is met.
 | 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions. |
 | 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets. |
 | 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type. |
-| 4 | object | Node2D | Object the bullet should aim at. |
+| 4 | object | Node2D | Object the bullet should go to. This does not include bullets. |
 #### Modes
 The requirements for the properties to be applied is dependent on ``trigger_type``, potential values of them are:
 ##### Constants.TRIGGER.TIME
