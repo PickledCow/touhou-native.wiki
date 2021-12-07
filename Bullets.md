@@ -27,6 +27,7 @@ It does the creating bullet.
 Modifies the bullet, allows for additional settings not present in Bullet creation functions
 | Return Type | Function |
 |-|-|
+| void | [set_property](#void-set_propertybullet-property-value) |
 | void | [delete](#void-deletebullet) |
 
 ## Bullet transformations
@@ -41,6 +42,7 @@ Queues up a bullet transformation that can be set on bullet creation and left al
 Gets bullet data to do logic with.
 | Return Type | Function |
 |-|-|
+| Variant | [get_property](#variant-get_propertybullet-property) |
 | bool | [is_deleted](#bool-is_deletedbullet) |
 
 
@@ -80,6 +82,16 @@ Creates a bullet with the given configurations, and returns a bullet id.
 Creates a bullet with the given configurations, and returns a bullet id.  Has some extra parameters compared to ``create_shot_a1``
 
 ## Bullet modification
+### void set_property(bullet, property, value)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions |
+| 2 | property | String | Name of the property. |
+| 3 | value | Variant | Value to set. |
+#### Description
+Changes a bullet's property with the value provided.
+
 ### void delete(bullet)
 #### Arguments
 | # | Name | Type | Description |
@@ -124,12 +136,22 @@ Triggers after ``counter`` frames of running this function.
 Adds to the bullet properties of the bullet after a criteria is met.
 
 ## Bullet query
+### Variant get_property(bullet, property)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions. |
+| 2 | property | String | Property to get. |
+#### Returns
+Value of requested property.
+
 ### bool is_deleted(bullet)
 #### Arguments
 | # | Name | Type | Description |
 |-|-|-|-|
-| 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions |
+| 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions. |
 #### Returns
 ``true`` if the bullet is still active on-screen, ``false`` otherwise.
+
 
 			
