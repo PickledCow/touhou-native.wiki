@@ -3,7 +3,7 @@ Interface for managing bullets.
 ## BulletID
 ``BulletID`` is a ``PoolIntArray`` storing data about the bullet's location in the system.  It is not important to know how this works. 
 ## BulletData
-``BulletData`` is a ``PoolRealArray`` storing data about the properties of the bullet.  The data stored is in order:
+``BulletData`` is a ``PoolRealArray`` storing data about the properties of the bullet.  The data should be stored in the order:
 | # | Type | Units | Data Function | Notes |
 |-|-|-|-|-|
 | 1 | int | pixels | Texture source rect x | Value **must** be an integer. |
