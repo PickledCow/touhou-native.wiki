@@ -41,6 +41,7 @@ Queues up a bullet transformation that can be set on bullet creation and left al
 | void | [add_aim_at_point](#void-add_aim_at_pointbullet-trigger_type-counter-point) |
 | void | [add_aim_at_object](#void-add_aim_at_objectbullet-trigger_type-counter-object) |
 | void | [add_go_to_object](#void-add_go_to_objectbullet-trigger_type-counter-object) |
+| void | [add_change_bullet](#void-add_change_bulletbullet-trigger_type-counter-bullet_data-fade_in) |
 
 
 ## Bullet query
@@ -65,11 +66,11 @@ Gets data about the system.
 | # | Name | Type | Description |
 |-|-|-|-|
 | 1 | bullet_kit | Resource([BulletKit](https://github.com/PickledCow/touhou-native/wiki/BulletKit)) | The kit the bullet should be created from |
-| 2 | position | Vector2 | Bullet starting position |
-| 3 | speed | float | Bullet speed in pixels per frame |
-| 4 | angle | float | Bullet angle in radians |
-| 5 | bullet_data | PoolRealArray([BulletData](#bulletdata)) | Bullet data to build the bullet from |
-| 6 | fade | bool | Whether or not the bullet should fade into existence |
+| 2 | position | Vector2 | Bullet starting position. |
+| 3 | speed | float | Bullet speed in pixels per frame. |
+| 4 | angle | float | Bullet angle in radians. |
+| 5 | bullet_data | PoolRealArray([BulletData](#bulletdata)) | Bullet data to build the bullet from. |
+| 6 | fade | bool | Whether or not the bullet should fade into existence. |
 #### Returns
 ``PoolIntArray(BulletID)`` Bullet ID to use with other functions.
 #### Description
@@ -81,13 +82,13 @@ Creates a bullet with the given configurations, and returns a bullet id.
 | # | Name | Type | Description |
 |-|-|-|-|
 | 1 | bullet_kit | Resource([BulletKit](https://github.com/PickledCow/touhou-native/wiki/BulletKit)) | The kit the bullet should be created from |
-| 2 | position | Vector2 | Bullet starting position |
-| 3 | speed | float | Bullet speed in pixels per frame |
-| 4 | angle | float | Bullet angle in radians |
-| 5 | accel | float | Bullet acceleration in pixels per frame, per frame |
-| 6 | max_speed| float | Bullet maximum speed in pixels per frame |
-| 7 | bullet_data | PoolRealArray([BulletData](#bulletdata))| Bullet data to build the bullet from |
-| 8 | fade | bool | Whether or not the bullet should fade into existence |
+| 2 | position | Vector2 | Bullet starting position. |
+| 3 | speed | float | Bullet speed in pixels per frame. |
+| 4 | angle | float | Bullet angle in radians. |
+| 5 | accel | float | Bullet acceleration in pixels per frame, per frame. |
+| 6 | max_speed| float | Bullet maximum speed in pixels per frame. |
+| 7 | bullet_data | PoolRealArray([BulletData](#bulletdata))| Bullet data to build the bullet from. |
+| 8 | fade | bool | Whether or not the bullet should fade into existence. |
 #### Returns
 ``PoolIntArray(BulletID)`` Bullet ID to use with other functions.
 #### Description
@@ -193,6 +194,22 @@ The requirements for the properties to be applied is dependent on ``trigger_type
 Triggers after ``counter`` frames of running this function.
 #### Description
 Moves the bullet to the specified object after a criteria is met.
+
+### void add_change_bullet(bullet, trigger_type, counter, bullet_data, fade_in)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions. |
+| 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets. |
+| 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type. |
+| 4 | bullet_data | PoolRealArray([BulletData](#bulletdata)) | Bullet data to update the bullet to. |
+| 5 | fade_in | bool | Whether or not to fade into the new bullet. |
+#### Modes
+The requirements for the properties to be applied is dependent on ``trigger_type``, potential values of them are:
+##### Constants.TRIGGER.TIME
+Triggers after ``counter`` frames of running this function.
+#### Description
+Changes the bullet type after a criteria is met.
 
 ## Bullet query
 ### Variant get_property(bullet, property)
