@@ -15,6 +15,7 @@ Interface for managing bullets.
 | 7 | int | pixels | Sprite offset y | Offsets the bullet sprite vertically in proportion to the spritesheet.  Value **must** be an integer. |
 | 8 | int | sprite count | Animation frames | How many frames of animation the bullet has.  0 and 1 do the same thing.  Value **must** be an integer. |
 | 9 | float | radians/frame | Spin | What speed the bullet sprite spins at.  0 for no spin. |
+|10 | int | unitless | layer | Bullet Layer | What layer the bullet is rendered at. |
 
 # Functions
 ## Bullet creation
