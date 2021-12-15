@@ -24,8 +24,11 @@ It does the creating bullet.
 |-|-|
 | PoolIntArray([BulletID](#bulletid)) | [create_shot_a1](#poolintarraybulletid-create_shot_a1bullet_kit-position-speed-angle-bullet_data-fade) |
 | PoolIntArray([BulletID](#bulletid)) | [create_shot_a2](#poolintarraybulletid-create_shot_a2bullet_kit-position-speed-angle-accel-max_speed-bullet_data-fade) |
+| Array[PoolIntArray([BulletID](#bulletid))] | [create_pattern_a1](#e) |
+| Array[PoolIntArray([BulletID](#bulletid))] | [create_pattern_a2](#e) |
+
 ## Bullet modification
-Modifies the bullet, allows for additional settings not present in Bullet creation functions
+Modifies the bullet(s), allows for additional settings not present in Bullet creation functions
 | Return Type | Function |
 |-|-|
 | void | [set_property](#void-set_propertybullet-property-value) |
@@ -94,8 +97,103 @@ Creates a bullet with the given configurations, and returns a bullet id.
 #### Description
 Creates a bullet with the given configurations, and returns a bullet id.  Has some extra parameters compared to ``create_shot_a1``
 
+
+### Array[PoolIntArray([BulletID](#bulletid))] create_pattern_a1(bullet_kit, mode, position, r1, speed1, angle, density, spread, bullet_data, fade)
+#### Arguments
+| # | Name        | Type                                                                              | Description |
+| - | ----------- | --------------------------------------------------------------------------------- |-|
+| 1 | bullet_kit  | Resource([BulletKit](https://github.com/PickledCow/touhou-native/wiki/BulletKit)) | The kit the bullet should be created from |
+| 2 | mode        | int                                                                               | Type of pattern to shoot, see modes below. |
+| 3 | position    | Vector2                                                                           | Pattern origin position. |
+| 4 | r1       | float                                                                             | How far away from the origin the bullets spawn at.
+| 5 | speed1       | float                                                                             | Speed of bullets in pixels per frame. |
+| 6 | angle       | float                                                                             | Aim of the pattern to the player in radians.
+| 7 | density   | int                                                                             | How dense the pattern is in bullet count. |
+| 8 | spread   | float                                                                             | How spread out the pattern is. |
+| 9 | bullet_data | PoolRealArray([BulletData](#bulletdata))                                        | Bullet data to build the bullet from. |
+| 10 | fade        | bool                                                                              | Whether or not the bullet should fade into existence. |
+#### Modes
+Values outside of these will result in no bullets being fired.
+##### PATTERN.RING
+Shoots in a perfect ring formation.
+
+``spread`` variable does not do anything.
+
+##### PATTERN.ARC
+Shoots in an arc formation.
+
+``spread`` measures the angle of the arc from start to end in radians; bullets will be present on the edges of the angles.
+
+If ``density`` is even, the bullets will shoot around the player.
+
+##### PATTERN.POLYGON
+Shoots in a polygonal formation
+
+``spread`` measures how many sides the polygon should have.
+
+``density`` measures how many bullets should be present per side of the shape.
+#### Returns
+
+``Array[PoolIntArray([BulletID](#bulletid))]`` Array of Bullet IDs for use with other functions.
+
+#### Description
+Creates multiple bullets in a certain formation and returns an array of bullet ids.
+
 ## Bullet modification
-### void set_property(bullet, property, value)
+### void set_pr
+### Array[PoolIntArray([BulletID](#bulletid))] create_pattern_a2(bullet_kit, mode, position, r1, r2, speed1, speed2, angle, density, stack, spread,  bullet_data, fade)
+#### Arguments
+| # | Name        | Type                                                                              | Description |
+| - | ----------- | --------------------------------------------------------------------------------- |-|
+| 1 | bullet_kit  | Resource([BulletKit](https://github.com/PickledCow/touhou-native/wiki/BulletKit)) | The kit the bullet should be created from |
+| 2 | mode        | int                                                                               | Type of pattern to shoot, see modes below. |
+| 3 | position    | Vector2                                                                           | Pattern origin position. |
+| 4 | r1       | float                                                                             | Upper limit of how far the bullets shoot at. Guaranteed to always include this value. |
+| 5 | r2       | float                                                                             | Lower limit to how far the bullets shoot at.
+| 6 | speed1       | float                                                                             | Upper limit of the speed of the bullets in pixels per frame. Guaranteed to always include this value. |
+| 7 | speed2       | float                                                                             | Lower limit of the speed of the bullets in pixels per frame. |
+| 8 | angle       | float                                                                             | Aim of the pattern to the player in radians.
+| 9 | density   | int                                                                             | How dense the pattern is in bullet count. |
+| 10 | stack   | int                                                                             | How many bullets deep does the pattern extend to. |
+| 11 | spread   | float                                                                             | How spread out the pattern is. |
+| 12 | bullet_data | PoolRealArray([BulletData](#bulletdata))                                        | Bullet data to build the bullet from. |
+| 13 | fade        | bool                                                                              | Whether or not the bullet should fade into existence. |
+#### Modes
+Values outside of these will result in no bullets being fired.
+##### PATTERN_ADV.RINGS
+Shoots in perfect ring formations.
+
+``spread`` variable does not do anything.
+
+Shoots ``stack`` amount of rings, with the rings' radius and speed scaling from ``r2``/``speed2`` to ``r1``/``speed1``. ``r1``/``speed1`` are guaranteed to be present (relevant if either values are set to 1).
+
+##### PATTERN_ADV.FAN
+Shoots in an arc formation.
+
+``spread`` measures the angle of the arc from start to end in radians; bullets will be present on the edges of the angles.
+
+If ``density`` is even, the bullets will shoot around the player.
+
+Shoots ``stack`` amount of rings, with the rings' radius and speed scaling from ``r2``/``speed2`` to ``r1``/``speed1``. ``r1``/``speed1`` are guaranteed to be present (relevant if either values are set to 1).
+
+##### PATTERN_ADV.POLYGON
+Shoots in a polygonal formation
+
+``spread`` measures how many sides the polygon should have.
+
+``density`` measures how many bullets should be present per side of the shape.
+
+Shoots ``stack`` amount of rings, with the rings' radius and speed scaling from ``r2``/``speed2`` to ``r1``/``speed1``. ``r1``/``speed1`` are guaranteed to be present (relevant if either values are set to 1).
+
+#### Returns
+
+``Array[PoolIntArray([BulletID](#bulletid))]`` Array of Bullet IDs for use with other functions.
+
+#### Description
+Creates multiple bullets in a certain formation and returns an array of bullet ids.  Capable of more advanced patterns than ``create_pattern_a1``.
+
+## Bullet modifications
+###  void set_property(bullet, property, value)
 #### Arguments
 | # | Name | Type | Description |
 |-|-|-|-|
