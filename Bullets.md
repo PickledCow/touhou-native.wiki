@@ -1,4 +1,8 @@
+
 Interface for managing bullets.
+
+Use the menu on the right to navigate.
+
 # Types
 ## BulletID
 ``BulletID`` is a ``PoolIntArray`` storing data about the bullet's location in the system.  It is not important to know how this works. 
@@ -16,14 +20,37 @@ Interface for managing bullets.
 | 8 | int | sprite count | Animation frames | How many frames of animation the bullet has.  0 and 1 do the same thing.  Value **must** be an integer. |
 | 9 | float | radians/frame | Spin | What speed the bullet sprite spins at.  0 for no spin. |
 |10 | int | unitless | Bullet Layer | What layer the bullet is rendered at. |
+|11 | float | raw | Bullet Clear Red | Red component of the bullet clear colour. |
+|12 | float | raw | Bullet Clear Green | Green component of the bullet clear colour. |
+|13 | float | raw | Bullet Clear Blue | Blue component of the bullet clear colour. |
+|14 | int | type | Type | What type of damage the bullet should inflict. e.g. fire damage. |
+|15 | float | damage | Value | How much damage the bullet should do. |
+
+## ItemData
+``ItemData`` is a ``PoolRealArray`` storing data about the properties of the item.  The data should be stored in the order:
+| # | Type | Units | Data Function | Notes |
+|-|-|-|-|-|
+| 1 | int | pixels | Texture source rect x | Value **must** be an integer. |
+| 2 | int | pixels | Texture source rect y | Value **must** be an integer. |
+| 3 | int | pixels | Texture source width | Value **must** be an integer. |
+| 4 | int | pixels | Texture source height | Value **must** be an integer. |
+| 4 | float | pixels | Bullet size | At what size the bullets get rendered.  For normal bullets, it is always rendered square so sourcing a non-square area will squish the sprite. |
+| 6 | float | ratio | Hitbox ratio | What ratio of the sprite's width should be hitbox.  Value should range from 0 to 1, no reason for it to go outside of that range. 
+| 7 | int | pixels | Sprite offset y | Offsets the bullet sprite vertically in proportion to the spritesheet.  Value **must** be an integer. |
+| 8 | int | sprite count | Animation frames | How many frames of animation the bullet has.  0 and 1 do the same thing.  Value **must** be an integer. |
+|9 | int | unitless | Bullet Layer | What layer the bullet is rendered at. |
+|10 | int | type | Type | What type of item it should be. |
+|11 | float | unitless | Value | The value of the item.  e.g. how many life pieces the item grants. |
 
 # Functions
 ## Bullet creation
-It does the creating bullet.
+Creates bullets with provided configuration.
 | Return Type | Function |
 |-|-|
 | PoolIntArray([BulletID](#bulletid)) | [create_shot_a1](#poolintarraybulletid-create_shot_a1bullet_kit-position-speed-angle-bullet_data-fade) |
 | PoolIntArray([BulletID](#bulletid)) | [create_shot_a2](#poolintarraybulletid-create_shot_a2bullet_kit-position-speed-angle-accel-max_speed-bullet_data-fade) |
+| PoolIntArray([BulletID](#bulletid)) | [create_item](#poolintarraybulletid-create_itembullet_kit-item_data-position-speed-angle-spin) | 
+| void | [create_particle](#p) | 
 | Array[PoolIntArray([BulletID](#bulletid))] | [create_pattern_a1](#e) |
 | Array[PoolIntArray([BulletID](#bulletid))] | [create_pattern_a2](#e) |
 
@@ -32,6 +59,11 @@ Modifies the bullet(s), allows for additional settings not present in Bullet cre
 | Return Type | Function |
 |-|-|
 | void | [set_property](#void-set_propertybullet-property-value) |
+| void | [set_bullet_property](#void-set_bullet_propertybullet-property-value) |
+| void | [set_properties](#void-set_propertiesbullet-properties) |
+| void | [set_bullet_properties](#void-set_bullet_propertiesbullet-properties) |
+| void | [set_properties_bulk](#void-set_properties_bulkbullets-properties) |
+| void | [set_bullet_properties_bulk](#void-set_bullet_properties_bulkbullets-properties) |
 | void | [delete](#void-deletebullet) |
 
 ## Bullet transformations
@@ -41,10 +73,19 @@ Queues up a bullet transformation that can be set on bullet creation and left al
 | void | [add_pattern](#void-add_patternbullet-trigger_type-counter-properties) |
 | void | [add_transform](#void-add_transformbullet-trigger_type-counter-properties) |
 | void | [add_translate](#void-add_translatebullet-trigger_type-counter-properties) |
+| void | [add_multiply](#v) |
 | void | [add_aim_at_point](#void-add_aim_at_pointbullet-trigger_type-counter-point) |
 | void | [add_aim_at_object](#void-add_aim_at_objectbullet-trigger_type-counter-object) |
 | void | [add_go_to_object](#void-add_go_to_objectbullet-trigger_type-counter-object) |
 | void | [add_change_bullet](#void-add_change_bulletbullet-trigger_type-counter-bullet_data-fade_in) |
+| void | [add_pattern_bulk](#void-add_patternbullet-trigger_type-counter-properties) |
+| void | [add_transform_bulk](#void-add_transformbullet-trigger_type-counter-properties) |
+| void | [add_translate_bulk](#void-add_translatebullet-trigger_type-counter-properties) |
+| void | [add_multiply_bulk](#v) |
+| void | [add_aim_at_point_bulk](#void-add_aim_at_pointbullet-trigger_type-counter-point) |
+| void | [add_aim_at_object_bulk](#void-add_aim_at_objectbullet-trigger_type-counter-object) |
+| void | [add_go_to_object_bulk](#void-add_go_to_objectbullet-trigger_type-counter-object) |
+| void | [add_change_bullet_bulk](#void-add_change_bulletbullet-trigger_type-counter-bullet_data-fade_in) |
 
 
 ## Bullet query
@@ -52,6 +93,7 @@ Gets bullet data to do logic with.
 | Return Type | Function |
 |-|-|
 | Variant | [get_property](#variant-get_propertybullet-property) |
+| Variant | [get_bullet_property](#) |
 | bool | [is_deleted](#bool-is_deletedbullet) |
 
 ## System query
@@ -95,8 +137,37 @@ Creates a bullet with the given configurations, and returns a bullet id.
 #### Returns
 ``PoolIntArray(BulletID)`` Bullet ID to use with other functions.
 #### Description
-Creates a bullet with the given configurations, and returns a bullet id.  Has some extra parameters compared to ``create_shot_a1``
+Creates a bullet with the given configurations, and returns a bullet id.  Has some extra parameters compared to ``create_shot_a1``.
 
+
+### PoolIntArray([BulletID](#bulletid)) create_item(bullet_kit, item_data, position, speed, angle, spin)
+#### Arguments
+| # | Name       | Type                                                                              | Description                                           |
+| - | ---------- | --------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| 1 | bullet_kit | Resource([BulletKit](https://github.com/PickledCow/touhou-native/wiki/BulletKit)) | The kit the item should be created from               |
+| 2 | item_data  | PoolRealArray([ItemData](#bulletdata))                                            | Item data to build the item from                      |
+| 3 | position   | Vector2                                                                           | Item starting position.                                 |
+| 4 | speed      | float                                                                             | Item launch speed in pixels per frame.                |
+| 5 | angle      | float                                                                             | Item launch angle in radians.                         |
+| 6 | spin       | float                                                                             | Rate of item spin while the item is launching. |
+#### Returns
+``PoolIntArray(BulletID)`` Bullet ID to use with other functions.
+#### Description
+Creates an item with the given configurations, and returns a bullet id.
+
+If ``speed`` is 0, the item won't perform it's launching animation.
+### void create_particle(bullet_kit, position, size, color, drift, upright)
+#### Arguments
+| # | Name       | Type                                                                              | Description                                           |
+| - | ---------- | --------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| 1 | bullet_kit | Resource([BulletKit](https://github.com/PickledCow/touhou-native/wiki/BulletKit)) | The kit the item should be created from               |
+| 2 | position   | Vector2                                                                           | Particle starting position.                                 |
+| 3 | size | float | The size to render the particle at. |
+| 4 | color | Color | The color data of the particle to be used for the shader. |
+| 5 | drift | Vector2 | Drift vector to move the particle at per frame. |
+| 6 | upright | bool | Whether the particle sprite should be locked upright. |
+#### Description
+Creates a particle with the provided configuration.  
 
 ### Array[PoolIntArray([BulletID](#bulletid))] create_pattern_a1(bullet_kit, mode, position, r1, speed1, angle, density, spread, bullet_data, fade)
 #### Arguments
@@ -139,8 +210,6 @@ Shoots in a polygonal formation
 #### Description
 Creates multiple bullets in a certain formation and returns an array of bullet ids.
 
-## Bullet modification
-### void set_pr
 ### Array[PoolIntArray([BulletID](#bulletid))] create_pattern_a2(bullet_kit, mode, position, r1, r2, speed1, speed2, angle, density, stack, spread,  bullet_data, fade)
 #### Arguments
 | # | Name        | Type                                                                              | Description |
@@ -202,6 +271,31 @@ Creates multiple bullets in a certain formation and returns an array of bullet i
 | 3 | value | Variant | Value to set. |
 #### Description
 Changes a bullet's property with the value provided.
+###  void set_property(bullet, property, value)
+Alias of ``set_property``.
+
+###  void set_properties(bullet, properties)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions |
+| 2 | properties | Dictionary | Dictionary of proterties to change. |
+#### Description
+Changes the bullet's properties with the values provided.
+###  void set_bullet_properties(bullet, properties)
+Alias of ``set_properties``.
+
+###  void set_properties_bulk(bullets, properties)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullets | Array[PoolIntArray([BulletID](#bulletid))] | ID of bullet from Bullet creation functions |
+| 2 | properties | Dictionary | Dictionary of proterties to change. |
+#### Description
+Changes the bullet's properties with the values provided.
+###  void set_bullet_properties_bulk(bullets, properties)
+Alias of ``set_properties_bulk``.
+
 
 ### void delete(bullet)
 #### Arguments
