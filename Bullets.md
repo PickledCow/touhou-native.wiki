@@ -64,6 +64,7 @@ Modifies the bullet(s), allows for additional settings not present in Bullet cre
 | void | [set_bullet_properties](#void-set_bullet_propertiesbullet-properties) |
 | void | [set_properties_bulk](#void-set_properties_bulkbullets-properties) |
 | void | [set_bullet_properties_bulk](#void-set_bullet_properties_bulkbullets-properties) |
+| void | [set_magnet_target](#void-set_magnet_targetitem-target) |
 | void | [delete](#void-deletebullet) |
 
 ## Bullet transformations
@@ -73,19 +74,19 @@ Queues up a bullet transformation that can be set on bullet creation and left al
 | void | [add_pattern](#void-add_patternbullet-trigger_type-counter-properties) |
 | void | [add_transform](#void-add_transformbullet-trigger_type-counter-properties) |
 | void | [add_translate](#void-add_translatebullet-trigger_type-counter-properties) |
-| void | [add_multiply](#v) |
+| void | [add_multiply](#void-add_multiplybullet-trigger_type-counter-properties) |
 | void | [add_aim_at_point](#void-add_aim_at_pointbullet-trigger_type-counter-point) |
 | void | [add_aim_at_object](#void-add_aim_at_objectbullet-trigger_type-counter-object) |
 | void | [add_go_to_object](#void-add_go_to_objectbullet-trigger_type-counter-object) |
 | void | [add_change_bullet](#void-add_change_bulletbullet-trigger_type-counter-bullet_data-fade_in) |
-| void | [add_pattern_bulk](#void-add_patternbullet-trigger_type-counter-properties) |
-| void | [add_transform_bulk](#void-add_transformbullet-trigger_type-counter-properties) |
-| void | [add_translate_bulk](#void-add_translatebullet-trigger_type-counter-properties) |
-| void | [add_multiply_bulk](#v) |
-| void | [add_aim_at_point_bulk](#void-add_aim_at_pointbullet-trigger_type-counter-point) |
-| void | [add_aim_at_object_bulk](#void-add_aim_at_objectbullet-trigger_type-counter-object) |
-| void | [add_go_to_object_bulk](#void-add_go_to_objectbullet-trigger_type-counter-object) |
-| void | [add_change_bullet_bulk](#void-add_change_bulletbullet-trigger_type-counter-bullet_data-fade_in) |
+| void | [add_pattern_bulk](#void-add_pattern_bulkbullets-trigger_type-counter-properties) |
+| void | [add_transform_bulk](#void-add_transform_bulkbullets-trigger_type-counter-properties) |
+| void | [add_translate_bulk](#void-add_translate_bulkbullets-trigger_type-counter-properties) |
+| void | [add_multiply_bulk](#void-add_multiply_bulkbullets-trigger_type-counter-properties) |
+| void | [add_aim_at_point_bulk](#void-add_aim_at_point_bulkbullets-trigger_type-counter-point) |
+| void | [add_aim_at_object_bulk](#void-add_aim_at_object_bulkbullets-trigger_type-counter-object) |
+| void | [add_go_to_object_bulk](#void-add_go_to_object_bulkbullets-trigger_type-counter-object) |
+| void | [add_change_bullet_bulk](#void-add_change_bullet_bulkbullets-trigger_type-counter-bullet_data-fade_in) |
 
 
 ## Bullet query
@@ -93,14 +94,20 @@ Gets bullet data to do logic with.
 | Return Type | Function |
 |-|-|
 | Variant | [get_property](#variant-get_propertybullet-property) |
-| Variant | [get_bullet_property](#) |
-| bool | [is_deleted](#bool-is_deletedbullet) |
+| Variant | [get_bullet_property](#variant-get_bullet_propertybullet-property) |
+| bool | [is_deleted](#bool-is_deletedbullet) 
+| bool | [is_bullet_valid](#bool-is_bullet_validbullet) |
 
 ## System query
 Gets data about the system.
 | Return Type | Function |
 |-|-|
 | int | [get_total_active_bullets](#int-get_total_active_bullets) |
+| int | [get_total_available_bullets](#int-get_total_available_bullets) |
+| int | [get_active_bullets](#int-get_active_bulletskit) |
+| int | [get_available_bullets](#int-get_available_bulletskit) |
+| int | [get_pool_size](#int-get_pool_sizekit) |
+| int | [get_z_index](#int-get_z_indexkit) |
 
 
 
@@ -296,6 +303,15 @@ Changes the bullet's properties with the values provided.
 ###  void set_bullet_properties_bulk(bullets, properties)
 Alias of ``set_properties_bulk``.
 
+###  void set_magnet_target(item, target)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | item| PoolIntArray([BulletID](#bulletid)) | ID of item from ''create_item''. |
+| 2 | target | Node2D | Target to magnet to. |
+#### Description
+Sets the target to magnet to for a provided item
+
 
 ### void delete(bullet)
 #### Arguments
@@ -339,6 +355,22 @@ The requirements for the properties to be applied is dependent on ``trigger_type
 Triggers after ``counter`` frames of running this function.
 #### Description
 Adds to the bullet properties of the bullet after a criteria is met.
+
+
+### void add_multiply(bullet, trigger_type, counter, properties)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions |
+| 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets |
+| 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type |
+| 4 | properties | Dictionary | Dictionary of properties that should change |
+#### Modes
+The requirements for the properties to be applied is dependent on ``trigger_type``, potential values of them are:
+##### Constants.TRIGGER.TIME
+Triggers after ``counter`` frames of running this function.
+#### Description
+Multiplies the bullet properties of the bullet with the given values after a criteria is met.
 
 
 ### void add_aim_at_point(bullet, trigger_type, counter, point)
@@ -403,6 +435,119 @@ Triggers after ``counter`` frames of running this function.
 #### Description
 Changes the bullet type after a criteria is met.
 
+### void add_pattern_bulk(bullets, trigger_type, counter, properties)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullets | Array[PoolIntArray([BulletID](#bulletid))] | Array of ID of bullet from Bullet creation functions |
+| 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets |
+| 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type |
+| 4 | properties | Dictionary | Dictionary of properties that should change |
+#### Modes
+The requirements for the properties to be applied is dependent on ``trigger_type``, potential values of them are:
+##### Constants.TRIGGER.TIME
+Triggers after ``counter`` frames of running this function.
+#### Description
+Sets bullet properties after a criteria is met.
+
+### void add_transform_bulk(bullets, trigger_type, counter, properties)
+Alias of [add_pattern](#void-add_patternbullet-trigger_type-counter-properties) for naming consistency.
+
+### void add_translate_bulk(bullets, trigger_type, counter, properties)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullets | PoolIntArray([BulletID](#bulletid)) | Array of ID of bullet from Bullet creation functions |
+| 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets |
+| 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type |
+| 4 | properties | Dictionary | Dictionary of properties that should change |
+#### Modes
+The requirements for the properties to be applied is dependent on ``trigger_type``, potential values of them are:
+##### Constants.TRIGGER.TIME
+Triggers after ``counter`` frames of running this function.
+#### Description
+Adds to the bullet properties of the bullet after a criteria is met.
+
+
+### void add_multiply_bulk(bullets, trigger_type, counter, properties)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullets | Array[PoolIntArray([BulletID](#bulletid))] | Array of ID of bullet from Bullet creation functions |
+| 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets |
+| 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type |
+| 4 | properties | Dictionary | Dictionary of properties that should change |
+#### Modes
+The requirements for the properties to be applied is dependent on ``trigger_type``, potential values of them are:
+##### Constants.TRIGGER.TIME
+Triggers after ``counter`` frames of running this function.
+#### Description
+Multiplies the bullet properties of the bullet with the given values after a criteria is met.
+
+
+### void add_aim_at_point_bulk(bullets, trigger_type, counter, point)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullets | Array[PoolIntArray([BulletID](#bulletid))] | Array of ID of bullet from Bullet creation functions. |
+| 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets. |
+| 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type. |
+| 4 | point | Vector2 | Point at which the bullet should aim at. |
+#### Modes
+The requirements for the properties to be applied is dependent on ``trigger_type``, potential values of them are:
+##### Constants.TRIGGER.TIME
+Triggers after ``counter`` frames of running this function.
+#### Description
+Aims the bullet at the specified point after a criteria is met.
+
+### void add_aim_at_object_bulk(bullets, trigger_type, counter, object)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullets | Array[PoolIntArray([BulletID](#bulletid))] | Array of ID of bullet from Bullet creation functions. |
+| 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets. |
+| 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type. |
+| 4 | object | Node2D | Object the bullet should aim at. This does not include bullets. |
+#### Modes
+The requirements for the properties to be applied is dependent on ``trigger_type``, potential values of them are:
+##### Constants.TRIGGER.TIME
+Triggers after ``counter`` frames of running this function.
+#### Description
+Aims the bullet at the specified object after a criteria is met.
+
+
+### void add_go_to_object_bulk(bullets, trigger_type, counter, object)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullets | Array[PoolIntArray([BulletID](#bulletid))] | Array of ID of bullet from Bullet creation functions. |
+| 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets. |
+| 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type. |
+| 4 | object | Node2D | Object the bullet should go to. This does not include bullets. |
+#### Modes
+The requirements for the properties to be applied is dependent on ``trigger_type``, potential values of them are:
+##### Constants.TRIGGER.TIME
+Triggers after ``counter`` frames of running this function.
+#### Description
+Moves the bullet to the specified object after a criteria is met.
+
+### void add_change_bullet_bulk(bullets, trigger_type, counter, bullet_data, fade_in)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullets | Array[PoolIntArray([BulletID](#bulletid))] | Array of ID of bullet from Bullet creation functions. |
+| 2 | trigger_type | int | What trigger should occur for the given properties should be applied to the bullets. |
+| 3 | counter | float | Counter for when the trigger should occur, dependent on the value of trigger_type. |
+| 4 | bullet_data | PoolRealArray([BulletData](#bulletdata)) | Bullet data to update the bullet to. |
+| 5 | fade_in | bool | Whether or not to fade into the new bullet. |
+#### Modes
+The requirements for the properties to be applied is dependent on ``trigger_type``, potential values of them are:
+##### Constants.TRIGGER.TIME
+Triggers after ``counter`` frames of running this function.
+#### Description
+Changes the bullet type after a criteria is met.
+
+
 ## Bullet query
 ### Variant get_property(bullet, property)
 #### Arguments
@@ -413,6 +558,9 @@ Changes the bullet type after a criteria is met.
 #### Returns
 Value of requested property.
 
+### Variant get_bullet_property(bullet, property)
+Alias of ``get_property``.
+
 ### bool is_deleted(bullet)
 #### Arguments
 | # | Name | Type | Description |
@@ -421,9 +569,54 @@ Value of requested property.
 #### Returns
 ``true`` if the bullet is still active on-screen, ``false`` otherwise.
 
+### bool is_bullet_valid(bullet)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullet | PoolIntArray([BulletID](#bulletid)) | ID of bullet from Bullet creation functions. |
+#### Returns
+Inverse of ``is_deleted``.
+``false`` if the bullet is still active on-screen, ``true`` otherwise.
+
 ## System query
 ### int get_total_active_bullets()
 #### Returns
 Count of bullets currently active.
+
+### int get_total_available_bullets()
+#### Returns
+Count of bullets currently inactive.
+
+### int get_active_bullets(kit)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullet_kit | Resource([BulletKit](https://github.com/PickledCow/touhou-native/wiki/BulletKit)) | The kit to query. |
+#### Returns
+Count of bullets currently active in the selected kit.
+
+### int get_available_bullets(kit)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullet_kit | Resource([BulletKit](https://github.com/PickledCow/touhou-native/wiki/BulletKit)) | The kit to query. |
+#### Returns
+Count of bullets currently inactive in the selected kit.
+
+### int get_pool_size(kit)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullet_kit | Resource([BulletKit](https://github.com/PickledCow/touhou-native/wiki/BulletKit)) | The kit to query. |
+#### Returns
+Count of the maximum bullet count of the kit.
+
+### int get_z_index(kit)
+#### Arguments
+| # | Name | Type | Description |
+|-|-|-|-|
+| 1 | bullet_kit | Resource([BulletKit](https://github.com/PickledCow/touhou-native/wiki/BulletKit)) | The kit to query. |
+#### Returns
+The z-index of the bullet kits.
 
 			
